@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://vrbprgiabkrmiknzyjyt.supabase.co; style-src 'unsafe-inline'; script-src 'sha256-9FbsO8CDTfVfnLhn1VWphl34uH0PtjlGn+lW6Q2URWY='; base-uri 'none'; form-action 'none'">
+<title>Principia Press · Admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#172f2c;font:15px/1.5 system-ui}header,nav,.bar,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:19px 5%;border-bottom:1px solid #d6ddd7;background:#fffefa}strong{font: bold 23px Georgia;letter-spacing:-1px}strong:before{content:"P";display:inline-block;text-align:center;width:34px;line-height:37px;background:#134b41;color:#ffdb89;margin-right:12px;border-radius:3px 9px 3px 3px;box-shadow:-3px 3px #d4a756}
+main{width:min(1120px,92%);margin:5vh auto}small,label,th{font-size:12px;font-weight:650;letter-spacing:.05em}small{color:#317466;text-transform:uppercase;letter-spacing:.15em}h1{font:normal clamp(32px,4vw,46px) Georgia;margin:12px 0}p,footer{color:#586961;font-size:14px}button,input,select{font:inherit;border-radius:7px;border:1px solid #cbd5cf;background:white;color:inherit;padding:11px 15px;max-width:100%}button{cursor:pointer;font-weight:600}button:hover{border-color:#125849;background:#edf5ee}button:disabled{opacity:.5;cursor:default}.primary,button[aria-pressed=true]{background:#124e43;color:white;border-color:#124e43}.primary:hover{background:#206857}
+form,article,section{border:1px solid #d9ded6;border-radius:14px;background:#fffefa;overflow:hidden}form{margin:10vh auto 0;width:min(440px,100%);padding:clamp(24px,4vw,42px);box-shadow:0 15px 50px #16392b0a;border-top:5px solid #215b4f}form input,form button{display:block;width:100%;margin:6px 0 18px}form h1{font-size:36px}form p{margin:0 0 26px}#error{color:#a13824;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}article{padding:22px;color:#536b62}article:first-child{background:#123f37;color:#fff}b{display:block;font:34px Georgia;margin-top:10px}article:first-child b{color:#ffda92}
+nav,footer{padding:18px}nav input{flex:1;min-width:160px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-size:14px}th,td{border-block:1px solid #e2e6df;padding:16px}th{background:#f2f4ee;color:#50675d}td:last-child,th:last-child{text-align:right}span{background:#e4f2e7;padding:5px 10px;border-radius:20px;color:#156148;font-size:12px}.pending{background:#fff0cc;color:#755201}footer button{padding:6px 12px}[hidden]{display:none!important}
+@media(max-width:630px){.stats{grid-template-columns:1fr 1fr;gap:8px}article{padding:14px;font-size:13px}article:first-child{grid-column:span 2}b{font-size:26px}nav input{flex-basis:100%}nav{gap:6px}nav select{width:100%}header button{padding:7px}strong{font-size:20px}}
+</style>
+<header><strong>Principia Press</strong><button id="out" hidden>Sign out</button></header>
+<main>
+<form id="login"><small>Private workspace</small><h1>Admin sign in</h1><p>Enter your approved email to receive a secure sign-in link.</p>
+<label>Email address<input id="email" type="email" autocomplete="username" required></label>
+<button class="primary" id="submit">Email me a sign-in link &nbsp; →</button></form>
+<p id="error" aria-live="polite" role="alert"></p>
+<div id="desk" hidden><div class="bar"><div><small>Sales overview</small><h1>Book sales</h1></div><button id="refresh">↻ &nbsp; Refresh</button></div>
+<div class="stats"><article>Recorded payments<b id="gross"></b></article><article>Orders<b id="count"></b></article><article>Transactions<b id="payments"></b></article></div>
+<section><nav><button id="orders">Orders</button><button id="tx">Transactions</button><input id="query" type="search" placeholder="Search email, book or ID" aria-label="Search records"><select id="period" aria-label="Period"><option value="0">All dates</option><option value="1">Today</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></nav>
+<div class="scroll"><table><thead id="head"></thead><tbody id="body"></tbody></table></div><footer><div id="range"></div><div><button id="prev">Previous</button> <button id="next">Next</button></div></footer></section>
+<p id="note"></p><p>Times in IST · Supabase book orders only. Email acceptance does not confirm inbox delivery.</p></div></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), url='https://vrbprgiabkrmiknzyjyt.supabase.co',apikey='sb_publishable_hfTBnDmx-7IYspK-rEc_tw_WzlPEHrm';
+let data=[],token='',tx=false,page=0,version=0,timer;
+const money=n=>n.toLocaleString('en-IN',{style:'currency',currency:'INR',minimumFractionDigits:0}),date=n=>new Date(+n).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+function reset(message=''){
+ $('login').querySelector('h1').textContent='Admin sign in';$('login').querySelector('p').textContent='Enter your approved email to receive a secure sign-in link.';$('submit').textContent='Email me a sign-in link →';
+ version++;token='';data=[];clearTimeout(timer);$('login').hidden=false;$('desk').hidden=$('out').hidden=true;
+ for(const id of ['gross','count','payments','body','head','note','range'])$(id).replaceChildren();
+ $('login').reset();$('query').value='';$('period').value='0';$('error').textContent=message;tx=false;page=0;
+}
+function lock(){if(token){fetch(url+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey,Authorization:'Bearer '+token},keepalive:true}).catch(()=>{});reset()}}
+$('out').onclick=lock;window.addEventListener('pagehide',lock);
+function draw(){
+ const days=+$('period').value,q=$('query').value.trim().toLowerCase(),start=(Math.floor((Date.now()+19800000)/86400000)-days+1)*86400000-19800000;
+ const items=data.filter(r=>(!days||r.created>=start)&&[r.book,r.customer_email,r.order_id,r.payment_id,r.book.replaceAll('_',' ')].join(' ').toLowerCase().includes(q));
+ const payments=[...new Map(items.filter(r=>r.payment_id).map(r=>[r.payment_id,r])).values()];
+ $('gross').textContent=money(payments.reduce((a,r)=>a+Number(r.amount_inr),0));$('payments').textContent=payments.length;$('count').textContent=new Set(items.map(r=>r.order_id)).size;
+ const list=tx?payments:items;
+ $('orders').setAttribute('aria-pressed',!tx);$('tx').setAttribute('aria-pressed',tx);
+ $('head').replaceChildren();$('body').replaceChildren();
+ const tr=$('head').insertRow();
+ for(const name of ['Date (IST)',tx?'Payment ID':'Book','Order ID',tx?'Book':'Customer',tx?'Customer':'Email status','Amount']){let th=document.createElement('th');th.textContent=name;tr.append(th)}
+ const i=page*15;
+ for(const r of list.slice(i,i+15)){
+ const row=$('body').insertRow(),book=r.book.replaceAll('_',' '),status=document.createElement('span');status.textContent=r.accepted?'Accepted':'Unconfirmed';if(!r.accepted)status.className='pending';
+ for(const v of [date(r.created),tx?r.payment_id:book,r.order_id,tx?book:r.customer_email,tx?r.customer_email:status,money(+r.amount_inr)])row.insertCell().append(v??'—');
+ }
+ $('range').textContent=list.length?(i+1)+'–'+Math.min(i+15,list.length)+' of '+list.length:'No matching records';
+ $('prev').disabled=!page;$('next').disabled=i+15>=list.length;
+}
+async function load(){
+ const v=version;let result=[];$('refresh').disabled=true;
+ try{
+ for(;;){
+ const res=await fetch(url+'/rest/v1/press_deliveries?select=order_id,payment_id,book,amount_inr,customer_email,created,accepted&order=created.desc,order_id.desc&limit=500&offset='+result.length,{headers:{apikey,Authorization:'Bearer '+token},cache:'no-store'});
+ if(!res.ok)throw Error();const batch=await res.json();if(version!==v)return;
+ result.push(...batch);if(batch.length<500)break;
+ }
+ if(!result.length)throw Error();
+ data=result;page=0;draw();$('login').hidden=true;$('desk').hidden=$('out').hidden=false;$('note').textContent='Updated '+date(Date.now());
+ }catch{if(version===v)reset('No accessible orders. Check your admin access or connection and sign in again.')}
+ finally{$('refresh').disabled=false}
+}
+
+const home='https://richy5joshi.github.io/press-admin/';
+async function approved(email){
+ const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(email.trim().toLowerCase()));
+ return Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('')==='ca78d4cd328446b308c7fcf75634bd4de634d42e572ae004f4d4862acf2fcaee';
+}
+$('login').onsubmit=async e=>{
+ e.preventDefault();$('submit').disabled=true;$('error').textContent='';
+ try{
+ const email=$('email').value.trim().toLowerCase();
+ if(!await approved(email)){reset('This email is not authorized.');return}
+ const res=await fetch(url+'/auth/v1/otp?redirect_to='+encodeURIComponent(home),{method:'POST',headers:{apikey,'Content-Type':'application/json'},body:JSON.stringify({email,create_user:false})});
+ if(res.status===429){reset('Email limit reached. Please try again later.');return}
+ if(!res.ok)throw Error();
+ $('login').querySelector('h1').textContent='Check your inbox';
+ $('login').querySelector('p').textContent='Open the Supabase link in your email to view book sales. You can close this tab.';
+ $('submit').textContent='Send another link';
+ }catch{reset('Unable to send a link. Check your connection and try again.')}
+ finally{$('submit').disabled=false}
+};
+async function enter(){
+ const params=new URLSearchParams(location.hash.slice(1));
+ if(location.hash||location.search)history.replaceState(null,'',location.pathname);
+ if(params.has('error')){reset('This link is invalid or expired. Request a fresh link.');return}
+ const access=params.get('access_token');if(!access)return;
+ $('login').hidden=true;$('error').textContent='Verifying access…';
+ try{
+ const res=await fetch(url+'/auth/v1/user',{headers:{apikey,Authorization:'Bearer '+access},cache:'no-store'});
+ if(!res.ok)throw Error();
+ const user=await res.json();
+ if(!user.email_confirmed_at||!await approved(user.email))throw Error();
+ token=access;$('error').textContent='';timer=setTimeout(lock,900000);await load();
+ }catch{reset('This sign-in link is invalid or unauthorized.')}
+}
+enter();
+$('refresh').onclick=load;$('prev').onclick=()=>{page--;draw()};$('next').onclick=()=>{page++;draw()};
+$('query').oninput=$('period').onchange=()=>{page=0;draw()};
+$('orders').onclick=$('tx').onclick=e=>{tx=e.target.id==='tx';page=0;draw()};
+</script></html>
