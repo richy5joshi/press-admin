@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://vrbprgiabkrmiknzyjyt.supabase.co; style-src 'unsafe-inline'; script-src 'sha256-yCSWo0FFRsq8iWZm7GQyZHoyp1GYUHJ9M9ZBc/8B0GM=' 'sha256-BGluxGNgctiN7Eh0/HSlMoHo+xNXWAnCz1omaHWYTns='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://vrbprgiabkrmiknzyjyt.supabase.co; style-src 'unsafe-inline'; script-src 'sha256-BGluxGNgctiN7Eh0/HSlMoHo+xNXWAnCz1omaHWYTns=' 'sha256-xA4y3S3nlUDwy5/jiMUjIjIjOqXPNm+c2yKmHx9OOCw='; base-uri 'none'; form-action 'none'">
 <title>Principia Press · Admin</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#172f2c;font:15px/1.5 system-ui}header,nav,.bar,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:19px 5%;border-bottom:1px solid #d6ddd7;background:#fffefa}strong{font: bold 23px Georgia;letter-spacing:-1px}strong:before{content:"P";display:inline-block;text-align:center;width:34px;line-height:37px;background:#134b41;color:#ffdb89;margin-right:12px;border-radius:3px 9px 3px 3px;box-shadow:-3px 3px #d4a756}
@@ -10,20 +10,32 @@ form,article,section{border:1px solid #d9ded6;border-radius:14px;background:#fff
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}article{padding:22px;color:#536b62}article:first-child{background:#123f37;color:#fff}b{display:block;font:34px Georgia;margin-top:10px}article:first-child b{color:#ffda92}
 nav,footer{padding:18px}nav input{flex:1;min-width:160px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-size:14px}th,td{border-block:1px solid #e2e6df;padding:16px}th{background:#f2f4ee;color:#50675d}td:last-child,th:last-child{text-align:right}span{background:#e4f2e7;padding:5px 10px;border-radius:20px;color:#156148;font-size:12px}.pending{background:#fff0cc;color:#755201}footer button{padding:6px 12px}[hidden]{display:none!important}
 @media(max-width:630px){.stats{grid-template-columns:1fr 1fr;gap:8px}article{padding:14px;font-size:13px}article:first-child{grid-column:span 2}b{font-size:26px}nav input{flex-basis:100%}nav{gap:6px}nav select{width:100%}header button{padding:7px}strong{font-size:20px}}
-#book{width:100%;margin:16px 0;padding:24px}#book button{width:auto;margin:0}#book h1{font-size:28px;margin:0 0 15px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.fields label{min-width:0}.wide{grid-column:1/-1}textarea{width:100%;border:1px solid #cbd5cf;padding:12px;border-radius:6px;margin:6px 0 14px;resize:vertical}#book input,textarea{font:15px system-ui;color:inherit}.bookrow{border-top:1px solid #d9ded6;padding:20px;overflow-wrap:anywhere}.bookrow h2{font:24px Georgia;margin:8px 0}.bookrow p{white-space:pre-wrap;max-width:75ch}.bookrow button,.bookrow a{font-size:14px;margin:4px 8px 4px 0}.bookrow a{color:#15594f;display:inline-block;padding:8px}#feedback:not(:empty){background:#fff0cc;padding:12px 18px;border-radius:8px;color:#57451e}#switch{justify-content:flex-start;padding:0 0 24px}@media(max-width:650px){.fields{grid-template-columns:1fr}#book{padding:16px}}</style>
+#book{width:100%;margin:16px 0;padding:24px}#book button{width:auto;margin:0}#book h1{font-size:28px;margin:0 0 15px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.fields label{min-width:0}.wide{grid-column:1/-1}textarea{width:100%;border:1px solid #cbd5cf;padding:12px;border-radius:6px;margin:6px 0 14px;resize:vertical}#book input,textarea{font:15px system-ui;color:inherit}.bookrow{border-top:1px solid #d9ded6;padding:20px;overflow-wrap:anywhere}.bookrow h2{font:24px Georgia;margin:8px 0}.bookrow p{white-space:pre-wrap;max-width:75ch}.bookrow button,.bookrow a{font-size:14px;margin:4px 8px 4px 0}.bookrow a{color:#15594f;display:inline-block;padding:8px}#feedback:not(:empty){background:#fff0cc;padding:12px 18px;border-radius:8px;color:#57451e}#switch{justify-content:flex-start;padding:0 0 24px}@media(max-width:650px){.fields{grid-template-columns:1fr}#book{padding:16px}}
+#switch,.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+#switch button,.unit button,.actions button{width:auto;margin:0}
+#network{float:right;padding:10px;color:#206652}
+.unit{background:#fff;border:1px solid #d7e2dc;border-radius:14px;padding:20px;margin:14px 0;overflow-wrap:anywhere}
+.unit h2{font:600 22px Georgia;margin:0 0 12px}
+.unit p{white-space:pre-line}.unit label{display:block;margin:12px 0}
+.unit input,.unit textarea{display:block;width:100%;margin:7px 0;font:16px system-ui;border:1px solid #bdccc6;padding:11px;border-radius:8px}
+.actions a{color:#145744;text-decoration:underline;padding:8px 4px}
+.actions strong{margin-right:auto}.actions small{background:#edf6ef;padding:6px 10px;border-radius:6px}
+.actions select{min-height:42px}#switch button[aria-pressed=true]{background:#123c33;color:white}
+@media(max-width:580px){#network{float:none}#switch button{flex:1 1 42%}.unit{padding:14px}}
+</style>
 <header><strong>Principia Press</strong><div class="bar" id="account" hidden><label style="display:flex;align-items:center;gap:6px;font-size:14px"><input type="checkbox" id="trust">Remember this device</label><button id="out" hidden>Sign out</button></div></header>
 <main>
 <form id="login"><small>Private workspace</small><h1>Admin sign in</h1><p>Sign in by email. On your own device, select “Remember this device” after signing in.</p>
 <label>Email address<input id="email" type="email" autocomplete="username" required></label>
 <button class="primary" id="submit">Email me a sign-in link &nbsp; →</button></form>
 <p id="error" aria-live="polite" role="alert"></p>
-<button id="retry" hidden>Retry connection</button><div id="desk" hidden><nav id="switch"><button id="salesTab" aria-pressed="true">Sales</button><button id="booksTab" aria-pressed="false">Books</button></nav><div id="sales"><div class="bar"><div><small>Sales overview</small><h1>Book sales</h1></div><button id="refresh">↻ &nbsp; Refresh</button></div>
+<button id="retry" hidden>Retry connection</button><div id="desk" hidden><small id="network"></small><nav id="switch"><button id="salesTab" aria-pressed="true">Sales</button><button id="booksTab" aria-pressed="false">Books</button></nav><div id="sales"><div class="bar"><div><small>Sales overview</small><h1>Book sales</h1></div><button id="refresh">↻ &nbsp; Refresh</button></div>
 <div class="stats"><article>Recorded payments<b id="gross"></b></article><article>Orders<b id="count"></b></article><article>Transactions<b id="payments"></b></article></div>
 <section><nav><button id="orders">Orders</button><button id="tx">Transactions</button><input id="query" type="search" placeholder="Search email, book or ID" aria-label="Search records"><select id="period" aria-label="Period"><option value="0">All dates</option><option value="1">Today</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></nav>
 <div class="scroll"><table><thead id="head"></thead><tbody id="body"></tbody></table></div><footer><div id="range"></div><div><button id="prev">Previous</button> <button id="next">Next</button></div></footer></section>
-<p id="note"></p><p>Times in IST · Supabase book orders only. Email acceptance does not confirm inbox delivery.</p></div><div id="catalog" hidden>
-<div class="bar"><div><small>Private catalog</small><h1>Books</h1></div><button class="primary" id="add">＋ Add book</button></div>
-<p>Manage new books here. Activating delivery does not publish a storefront listing. The six original books are managed separately.</p>
+<p id="note"></p><p>Times in IST · Cart and payment form orders. Unconfirmed carts are excluded from revenue. Email acceptance does not confirm inbox delivery.</p></div><div id="catalog" hidden>
+<div class="bar"><div><small>Legacy delivery</small><h1>Payment forms</h1></div><button class="primary" id="add">＋ Add book</button></div>
+<p>For standalone Cashfree payment forms only. Open Books to publish to the storefront cart.</p>
 <p role="status" id="feedback"></p>
 <form id="book" hidden>
 <div class="bar"><h1 id="editing">Add book</h1><button type="button" id="cancel">Cancel</button></div>
@@ -78,9 +90,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 <script>
 'use strict';
 const $=id=>document.getElementById(id), url='https://vrbprgiabkrmiknzyjyt.supabase.co',apikey='sb_publishable_hfTBnDmx-7IYspK-rEc_tw_WzlPEHrm';
-let data=[],token='',tx=false,page=0,version=0;
+let cartRows=[],data=[],token='',tx=false,page=0,version=0;
 const money=n=>n.toLocaleString('en-IN',{style:'currency',currency:'INR',minimumFractionDigits:0}),date=n=>new Date(+n).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
-function reset(message=''){clearBooks();$('account').hidden=$('retry').hidden=true;
+function reset(message=''){clearExtra();cartRows=[];clearBooks();$('account').hidden=$('retry').hidden=true;
  $('login').querySelector('h1').textContent='Admin sign in';$('login').querySelector('p').textContent='Sign in by email. On your own device, select “Remember this device” after signing in.';$('submit').textContent='Email me a sign-in link →';
  version++;token='';data=[];$('login').hidden=false;$('desk').hidden=$('out').hidden=true;
  for(const id of ['gross','count','payments','body','head','note','range'])$(id).replaceChildren();
@@ -95,10 +107,10 @@ function draw(){
  $('orders').setAttribute('aria-pressed',!tx);$('tx').setAttribute('aria-pressed',tx);
  $('head').replaceChildren();$('body').replaceChildren();
  const tr=$('head').insertRow();
- for(const name of ['Date (IST)',tx?'Payment ID':'Book','Order ID',tx?'Book':'Customer',tx?'Customer':'Email status','Amount']){let th=document.createElement('th');th.textContent=name;tr.append(th)}
+ for(const name of ['Date (IST)',tx?'Payment / cart ID':'Book','Order ID',tx?'Book':'Customer',tx?'Customer':'Email status','Amount']){let th=document.createElement('th');th.textContent=name;tr.append(th)}
  const i=page*15;
  for(const r of list.slice(i,i+15)){
- const row=$('body').insertRow(),book=r.book.replaceAll('_',' '),status=document.createElement('span');status.textContent=r.accepted?'Accepted':'Unconfirmed';if(!r.accepted)status.className='pending';
+ const row=$('body').insertRow(),book=r.book.replaceAll('_',' '),status=document.createElement('span');status.textContent=r.accepted?'Accepted':r.cart?(r.payment_id?'Email pending':'Payment unconfirmed'):'Unconfirmed';if(!r.accepted)status.className='pending';
  for(const v of [date(r.created),tx?r.payment_id:book,r.order_id,tx?book:r.customer_email,tx?r.customer_email:status,money(+r.amount_inr)])row.insertCell().append(v??'—');
  }
  $('range').textContent=list.length?(i+1)+'–'+Math.min(i+15,list.length)+' of '+list.length:'No matching records';
@@ -113,6 +125,12 @@ async function load(){
  result.push(...batch);if(batch.length<500)break;
  }
  
+ const fresh=await desk('orders');if(v!==version)return
+ cartRows=fresh
+ for(const r of fresh){
+  result.push({created:Date.parse(r.created_at),customer_email:r.email,book:r.ids.map(id=>r.book_titles?.[id]||original[id]||id).join(' + '),order_id:r.id,payment_id:r.sent_at||r.claimed_at?r.id:null,amount_inr:r.total,accepted:!!r.sent_at,cart:true})
+ }
+ result.sort((a,b)=>b.created-a.created)
  $('error').textContent='';data=result;page=0;draw();$('login').hidden=true;$('desk').hidden=$('out').hidden=false;$('note').textContent='Updated '+date(Date.now());
  }catch{if(version===v)$('error').textContent='Orders unavailable. Check your connection and press Refresh.'}
  finally{$('refresh').disabled=false}
@@ -172,7 +190,7 @@ async function api(path,options={}){
  const v=version;
  const {data,error}=await auth.getSession();
  if(v!==version||error||!data.session)throw Error('Session unavailable. Retry after reconnecting.');
- const send=t=>fetch(url+'/rest/v1/'+path,{...options,cache:'no-store',headers:{...options.headers,apikey,Authorization:'Bearer '+t}});
+ const send=t=>fetch(url+'/rest/v1/'+path,{signal:AbortSignal.timeout(16000),...options,cache:'no-store',headers:{...options.headers,apikey,Authorization:'Bearer '+t}});
  let res=await send(data.session.access_token);
  if(res.status===401&&v===version){
  const renewed=await auth.refreshSession();
@@ -214,7 +232,7 @@ const report=m=>{$('feedback').textContent=m;if(m)$('feedback').scrollIntoView({
 function clearBooks(){
  books=[];editing=null;busy=false;$('book').reset();$('book').hidden=true;$('shelf').hidden=false;
  $('list').replaceChildren();$('findBook').value='';$('scope').value='current';report('');
- $('catalog').hidden=true;$('sales').hidden=false;$('salesTab').setAttribute('aria-pressed',true);$('booksTab').setAttribute('aria-pressed',false);
+ $('catalog').hidden=true;$('sales').hidden=false;mark();
 }
 async function bookAPI(row,values){
  const v=version;
@@ -283,11 +301,128 @@ $('findBook').oninput=$('scope').onchange=renderBooks;
 $('salesTab').onclick=()=>{if(!busy){$('catalog').hidden=true;$('sales').hidden=false;$('salesTab').setAttribute('aria-pressed',true);$('booksTab').setAttribute('aria-pressed',false)}};
 $('booksTab').onclick=async()=>{
  if(busy)return;
- $('catalog').hidden=false;$('sales').hidden=true;$('salesTab').setAttribute('aria-pressed',false);$('booksTab').setAttribute('aria-pressed',true);
+ $('catalog').hidden=false;$('sales').hidden=true;mark();
  if(!$('book').hidden)return;
  const v=version;busy=true;report('Loading books…');
  try{const rows=await bookAPI();if(v===version){books=rows;renderBooks();report('')}}catch(e){if(v===version)report(e.message)}finally{busy=false}
 };
+const mainTabs=$('switch'), extra=document.createElement('div')
+$('desk').append(extra)
+const previous=$('booksTab').onclick
+const labels={sales:'Sales',live:'Books',mail:'Newsletters',requests:'Requests',legacy:'Payment forms'}
+const original={"5-dya-de-theory":"Digital Electronics in 5 Days","7-days-of-pd":"Physical Design in 7 Days","200-de-qnsss":"200+ DE FAQs for Interview Prep","dv-100-qns":"Design & Verification Interview Questions","rtl-100-qns":"RTL Design 100 FAQs for Interview Prep"}
+let active='sales',ticket=0,dirty=false
+function node(p,t,s='',cls=''){const n=document.createElement(t);n.textContent=s;n.className=cls;p.append(n);return n}
+function btn(p,label,fn,cls=''){const b=node(p,'button',label,cls);b.type='button';b.onclick=async()=>{if(b.disabled)return;b.disabled=true;const v=version;try{await fn()}catch(e){if(v===version)$('error').textContent=e.message}finally{b.disabled=false}};return b}
+function link(p,s,url){const a=node(p,'a',s);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
+function field(p,label,value='',type='text',max=150){const l=node(p,'label',label),i=node(l,type==='area'?'textarea':'input');if(type!=='area')i.type=type;i.maxLength=max;i.value=value||'';i.oninput=()=>dirty=true;return i}
+async function desk(action,body={}){
+ const v=version
+ let session=(await auth.getSession()).data.session
+ const send=()=>fetch(url+'/functions/v1/pp-desk',{method:'POST',signal:AbortSignal.timeout(20000),headers:{Authorization:'Bearer '+session.access_token,apikey,'Content-Type':'application/json'},body:JSON.stringify({action,...body})})
+ if(!session||v!==version)throw Error('Sign in to reconnect.')
+ let r=await send()
+ if(r.status===401&&v===version){session=(await auth.refreshSession()).data.session;if(session&&v===version)r=await send()}
+ const a=await r.json()
+ if(v!==version)throw Error('Session closed')
+ if(!r.ok)throw Error(a.error||'Connection failed. Retry.')
+ return a
+}
+function clearExtra(){ticket++;active='sales';dirty=false;extra.replaceChildren();extra.hidden=true;mark()}
+function mark(){for(const b of mainTabs.children)b.setAttribute('aria-pressed',String(b.dataset.view===active))}
+function card(p,title){const c=node(p,'article','','unit');if(title)node(c,'h2',title);return c}
+function group(p){return node(p,'div','','actions')}
+function online(){ $('network').textContent=navigator.onLine?'Online':'Offline · reconnect to sync'}
+window.addEventListener('online',()=>{online();if(token&&!dirty&&!busy)show(active)})
+window.addEventListener('offline',online)
+online()
+async function show(view,force=false){
+ if(busy||(!force&&dirty&&!confirm('Discard unsaved changes?')))return
+ dirty=false;active=view;const n=++ticket;mark()
+ $('error').textContent='';$('sales').hidden=view!=='sales';$('catalog').hidden=view!=='legacy'
+ extra.replaceChildren();extra.hidden=['sales','legacy'].includes(view)
+ if(view==='sales')return load()
+ if(view==='legacy'){await previous();mark();return}
+ const bar=node(extra,'div','','bar');node(bar,'h1',labels[view]);btn(bar,'Refresh',()=>show(view))
+ const area=node(extra,'div','Connecting…')
+ try{
+ if(view==='mail'){
+  area.replaceChildren()
+  const editor=card(area,'New newsletter')
+  node(editor,'p','Only opted-in readers. Drafts stay unsent until you confirm.')
+  const subject=field(editor,'Subject'),body=field(editor,'Message','','area',9000);body.rows=6
+  const actions=group(editor)
+  btn(actions,'Save to Resend',async()=>{if(!subject.value.trim()||!body.value.trim())throw Error('Enter a subject and message.');const a=await desk('draft',{subject:subject.value,body:body.value});dirty=false;link(editor,'Review saved draft in Resend','https://resend.com/broadcasts/'+a.id);subject.value=body.value='';await campaigns()},'primary')
+  link(actions,'Open Resend','https://resend.com/broadcasts')
+  const campaignsPanel=card(area,'Campaigns'),sub=card(area,'Newsletter subscribers')
+  async function campaigns(){
+   const rows=await desk('news');if(n!==ticket)return
+   campaignsPanel.replaceChildren();node(campaignsPanel,'h2','Campaigns')
+   if(!rows.length)node(campaignsPanel,'p','No campaigns for this audience.')
+   for(const r of rows){
+    const line=group(campaignsPanel);node(line,'strong',r.subject||r.name);node(line,'small',r.status)
+    link(line,'Review','https://resend.com/broadcasts/'+r.id)
+    if(r.status==='draft')btn(line,'Send…',async()=>{
+     if(!confirm('Send “'+r.subject+'” now to all active newsletter subscribers? This cannot be undone.'))return
+     await desk('send',{id:r.id,subject:r.subject,confirm:true});await campaigns()
+    })
+   }
+  }
+  await campaigns()
+  const subscribers=await desk('subscribers');if(n!==ticket)return
+  node(sub,'p',subscribers.filter(r=>!r.unsubscribed).length+' active · '+subscribers.filter(r=>r.unsubscribed).length+' unsubscribed')
+  const details=node(sub,'details');node(details,'summary','View addresses')
+  for(const r of subscribers)node(details,'p',r.email+(r.unsubscribed?' · Unsubscribed':' · Active'))
+  const pending=cartRows.filter(r=>r.sent_at&&r.newsletter_opt_in_at&&!r.newsletter_synced_at)
+  if(pending.length)node(sub,'p',pending.length+' paid opt-ins without a sync record. Check unsubscribe status in Resend before following up.')
+  return
+ }
+ const rows=await desk(view==='requests'?'requests':'books');if(n!==ticket)return
+ area.replaceChildren()
+ if(view==='requests'){
+  const filters=group(area),lookup=field(filters,'Search requests','','search'),scope=node(filters,'select')
+  scope.setAttribute('aria-label','Filter by status')
+  const states=['New','In progress','Resolved','Spam']
+  for(const x of ['All',...states])node(scope,'option',x)
+  const list=node(area,'div')
+  function drawInbox(){
+   if(dirty&&!confirm('Discard unsaved changes?'))return;dirty=false
+   list.replaceChildren()
+   for(const r of rows.filter(r=>(scope.value==='All'||scope.value===r.state)&&[r.id,r.email,r.topic,r.message].join(' ').toLowerCase().includes(lookup.value.toLowerCase()))){
+    const c=card(list,r.topic+' · '+r.id.slice(0,8));node(c,'small',date(Date.parse(r.created_at))+' · '+r.email)
+    node(c,'p',r.message);const note=field(c,'Private note',r.note,'area',2000),a=group(c),state=node(a,'select')
+    state.setAttribute('aria-label','Request status');for(const s of states)node(state,'option',s);state.value=r.state;state.onchange=()=>dirty=true
+    btn(a,'Save',async()=>{await desk('update',{id:r.id,revision:r.revision,state:state.value,note:note.value});r.state=state.value;r.note=note.value;r.revision++;node(a,'small','Saved');dirty=false},'primary')
+    link(a,'Reply by email','mailto:'+r.email+'?subject='+encodeURIComponent('Principia Press · '+r.topic+' '+r.id.slice(0,8)))
+   }
+   if(!list.childElementCount)node(list,'p','No requests here yet.')
+  }
+  lookup.oninput=scope.onchange=drawInbox;drawInbox();return
+ }
+ const tools=group(area),list=node(area,'div')
+ btn(tools,'+ Add book',()=>editLive({}),'primary');link(tools,'View store','https://principiapress.in/ebooks.html')
+ function editLive(r){
+  if(dirty&&!confirm('Discard unsaved changes?'))return
+  dirty=false;list.replaceChildren();const c=card(list,r.title||'New e-book')
+  const title=field(c,'Title',r.title),price=field(c,'Price in INR · minimum 21',r.price,'number'),category=field(c,'Category',r.category,'text',80),description=field(c,'Description',r.description,'area',2000),cover=field(c,'Cover URL',r.cover,'text',1500),drive=field(c,'Private Drive link',r.drive_url,'url',1800)
+  if(original[r.id])node(c,'p','Leave Drive blank to use the original file. Category and description override the collection listing. The book detail article stays separate.')
+  node(c,'p','Publishing changes the live catalogue and checkout. Pausing stops new purchases. Existing orders keep their original price and file.')
+  const bar=group(c)
+  for(const available of [true,false])btn(bar,available?'Publish':r.available?'Pause and save':'Save offline',async()=>{
+   if(!confirm((available?'Publish ':'Save offline ')+title.value+' at ₹'+price.value+'?'))return
+   await desk('publish',{id:r.id,revision:r.revision,title:title.value,price:Number(price.value),category:category.value,description:description.value,cover:cover.value,drive_url:drive.value,available})
+   if(ticket===n)await show('live',true)
+  },available?'primary':'')
+  btn(bar,'Cancel',()=>show('live'))
+ }
+ for(const r of rows){const c=card(list,r.title);const bar=group(c);node(bar,'strong',money(r.price));node(bar,'small',r.available?'Live':'Offline');btn(bar,'Edit listing',()=>editLive(r))}
+ }catch(e){if(ticket===n){if(!area.children.length)area.replaceChildren();node(area,'p',e.message+' · Retry with Refresh. For campaigns, check the Resend dashboard.')}}
+}
+mainTabs.replaceChildren()
+for(const [id,label] of Object.entries(labels)){const b=btn(mainTabs,label,()=>show(id));b.dataset.view=id}
+mark()
+
+
 enter();
 $('refresh').onclick=load;$('prev').onclick=()=>{page--;draw()};$('next').onclick=()=>{page++;draw()};
 $('query').oninput=$('period').onchange=()=>{page=0;draw()};
