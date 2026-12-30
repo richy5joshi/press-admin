@@ -1,37 +1,128 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://vrbprgiabkrmiknzyjyt.supabase.co; style-src 'unsafe-inline'; script-src 'sha256-BGluxGNgctiN7Eh0/HSlMoHo+xNXWAnCz1omaHWYTns=' 'sha256-xA4y3S3nlUDwy5/jiMUjIjIjOqXPNm+c2yKmHx9OOCw='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://vrbprgiabkrmiknzyjyt.supabase.co; style-src 'unsafe-inline'; script-src 'sha256-BGluxGNgctiN7Eh0/HSlMoHo+xNXWAnCz1omaHWYTns=' 'sha256-nqbjIHipDZZaW0V+zDTSGoKMonP2PlGSeQZzvBBUlCQ='; base-uri 'none'; form-action 'none'">
 <title>Principia Press · Admin</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#172f2c;font:15px/1.5 system-ui}header,nav,.bar,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:19px 5%;border-bottom:1px solid #d6ddd7;background:#fffefa}strong{font: bold 23px Georgia;letter-spacing:-1px}strong:before{content:"P";display:inline-block;text-align:center;width:34px;line-height:37px;background:#134b41;color:#ffdb89;margin-right:12px;border-radius:3px 9px 3px 3px;box-shadow:-3px 3px #d4a756}
-main{width:min(1120px,92%);margin:5vh auto}small,label,th{font-size:12px;font-weight:650;letter-spacing:.05em}small{color:#317466;text-transform:uppercase;letter-spacing:.15em}h1{font:normal clamp(32px,4vw,46px) Georgia;margin:12px 0}p,footer{color:#586961;font-size:14px}button,input,select{font:inherit;border-radius:7px;border:1px solid #cbd5cf;background:white;color:inherit;padding:11px 15px;max-width:100%}button{cursor:pointer;font-weight:600}button:hover{border-color:#125849;background:#edf5ee}button:disabled{opacity:.5;cursor:default}.primary,button[aria-pressed=true]{background:#124e43;color:white;border-color:#124e43}.primary:hover{background:#206857}
-form,article,section{border:1px solid #d9ded6;border-radius:14px;background:#fffefa;overflow:hidden}form{margin:10vh auto 0;width:min(440px,100%);padding:clamp(24px,4vw,42px);box-shadow:0 15px 50px #16392b0a;border-top:5px solid #215b4f}form input,form button{display:block;width:100%;margin:6px 0 18px}form h1{font-size:36px}form p{margin:0 0 26px}#error{color:#a13824;text-align:center}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}article{padding:22px;color:#536b62}article:first-child{background:#123f37;color:#fff}b{display:block;font:34px Georgia;margin-top:10px}article:first-child b{color:#ffda92}
-nav,footer{padding:18px}nav input{flex:1;min-width:160px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-size:14px}th,td{border-block:1px solid #e2e6df;padding:16px}th{background:#f2f4ee;color:#50675d}td:last-child,th:last-child{text-align:right}span{background:#e4f2e7;padding:5px 10px;border-radius:20px;color:#156148;font-size:12px}.pending{background:#fff0cc;color:#755201}footer button{padding:6px 12px}[hidden]{display:none!important}
-@media(max-width:630px){.stats{grid-template-columns:1fr 1fr;gap:8px}article{padding:14px;font-size:13px}article:first-child{grid-column:span 2}b{font-size:26px}nav input{flex-basis:100%}nav{gap:6px}nav select{width:100%}header button{padding:7px}strong{font-size:20px}}
-#book{width:100%;margin:16px 0;padding:24px}#book button{width:auto;margin:0}#book h1{font-size:28px;margin:0 0 15px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.fields label{min-width:0}.wide{grid-column:1/-1}textarea{width:100%;border:1px solid #cbd5cf;padding:12px;border-radius:6px;margin:6px 0 14px;resize:vertical}#book input,textarea{font:15px system-ui;color:inherit}.bookrow{border-top:1px solid #d9ded6;padding:20px;overflow-wrap:anywhere}.bookrow h2{font:24px Georgia;margin:8px 0}.bookrow p{white-space:pre-wrap;max-width:75ch}.bookrow button,.bookrow a{font-size:14px;margin:4px 8px 4px 0}.bookrow a{color:#15594f;display:inline-block;padding:8px}#feedback:not(:empty){background:#fff0cc;padding:12px 18px;border-radius:8px;color:#57451e}#switch{justify-content:flex-start;padding:0 0 24px}@media(max-width:650px){.fields{grid-template-columns:1fr}#book{padding:16px}}
-#switch,.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
-#switch button,.unit button,.actions button{width:auto;margin:0}
-#network{float:right;padding:10px;color:#206652}
-.unit{background:#fff;border:1px solid #d7e2dc;border-radius:14px;padding:20px;margin:14px 0;overflow-wrap:anywhere}
-.unit h2{font:600 22px Georgia;margin:0 0 12px}
-.unit p{white-space:pre-line}.unit label{display:block;margin:12px 0}
-.unit input,.unit textarea{display:block;width:100%;margin:7px 0;font:16px system-ui;border:1px solid #bdccc6;padding:11px;border-radius:8px}
-.actions a{color:#145744;text-decoration:underline;padding:8px 4px}
-.actions strong{margin-right:auto}.actions small{background:#edf6ef;padding:6px 10px;border-radius:6px}
-.actions select{min-height:42px}#switch button[aria-pressed=true]{background:#123c33;color:white}
-@media(max-width:580px){#network{float:none}#switch button{flex:1 1 42%}.unit{padding:14px}}
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{--ink:#143630;--deep:#0c3730;--muted:#556c67;--line:#dce4df;--gold:#efd19a;--paper:#f5f6f2;--shadow:0 2px 4px #10383106,0 12px 28px #10383104;--serif:Georgia,'Times New Roman',serif}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.5 'Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{color:inherit;font:inherit;min-width:0;max-width:100%;border:1px solid #cdd9d4;border-radius:10px;background:white;padding:10px 13px}
+button,.actions a,.bookrow a{cursor:pointer;font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;line-height:1.35;text-decoration:none;transition:background .15s,border-color .15s}
+button:hover,.actions a:hover{background:#eef7f3;border-color:#699c8e}
+button:disabled{cursor:default;opacity:.5}
+.primary,button[aria-pressed=true]{background:#125746;color:white;border-color:#125746}
+.primary:hover{background:#0b4134}
+:focus-visible{outline:3px solid #bc832d;outline-offset:2px}
+label{font-weight:600;font-size:14px;display:block;min-width:0}
+label input,textarea{display:block;width:100%;margin-top:7px;font-weight:400;font-size:15px}
+textarea{resize:vertical;min-height:105px}
+a{color:#12604e;text-underline-offset:4px}
+svg{width:19px;height:19px;flex:none;vertical-align:middle}
+p{margin:8px 0 14px;color:var(--muted);line-height:1.6}
+small{font:650 11px/1.45 'Segoe UI',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#427063}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:normal;line-height:1.18;letter-spacing:-.035em;overflow-wrap:anywhere}
+h1{font-size:clamp(34px,3.4vw,48px)}h2{font-size:26px}
+header,.bar,.actions,nav,footer,.brand,#account label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.bar,footer{justify-content:space-between}
+header{min-height:76px;padding:12px max(4%,calc((100% - 1440px)/2));background:#fff;border-bottom:1px solid var(--line)}
+.brand{font:bold 24px var(--serif);letter-spacing:-1px;gap:11px}
+.mark{display:grid;place-items:center;background:var(--deep);color:var(--gold);width:34px;height:39px;border-radius:3px 9px 3px 3px;box-shadow:-3px 3px #d5ad69;font:700 25px var(--serif)}
+#account{gap:18px}#account label{color:var(--muted);font-weight:500}#trust{width:17px;height:17px;accent-color:#165747;margin:0}
+main{width:min(92%,1440px);margin:30px auto 50px}
+#desk{display:grid;grid-template-columns:218px minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start}
+#desk>div{min-width:0}
+#switch{position:sticky;top:24px;display:flex;flex-direction:column;align-items:stretch;gap:6px;background:linear-gradient(155deg,#113f36,#092e29);border-radius:19px;padding:26px 14px 18px;min-height:min(600px,calc(100dvh - 134px));box-shadow:var(--shadow)}
+#switch:before{content:'WORKSPACE';font:600 11px 'Segoe UI',sans-serif;letter-spacing:.17em;color:#abc7bd;padding:0 14px 18px}
+#switch button{border:0;justify-content:start;background:transparent;color:#e0eee9;gap:13px;padding:14px;font-size:15px;font-weight:500}
+#switch button:hover{background:#ffffff14}
+#switch button[aria-pressed=true]{background:#f5dfb4;color:#113d35;font-weight:650}
+#switch>a{color:#e5f0e9;display:flex;align-items:center;gap:12px;text-decoration:none;padding:14px 12px 4px;border-top:1px solid #ffffff2a;margin-top:auto}
+#network{font-size:12px;letter-spacing:0;text-transform:none;color:#2d6650;display:flex;align-items:center;gap:6px}
+#network:before{content:'';width:8px;height:8px;border-radius:50%;background:#2f9569}
+#network.off{color:#984318}#network.off:before{background:#c56d34}
+#error:empty,#feedback:empty{display:none}
+#error:not(:empty),#feedback:not(:empty){padding:12px 16px;border-radius:10px;background:#fff1de;color:#803914;overflow-wrap:anywhere}
+#sales>.bar,#catalog>.bar,#panels>.bar{margin:5px 0 23px}
+.bar small{display:block;margin-bottom:7px}
+.stats{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px;margin:0 0 23px}
+.stats article,section,.unit,#book{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.stats article{padding:21px 23px;color:var(--muted);font-weight:550;font-size:14px;position:relative;overflow:hidden}
+.stats b{display:block;font:normal 37px/1.2 var(--serif);color:var(--ink);margin-top:14px;letter-spacing:-.045em;overflow-wrap:anywhere}
+.stats article:first-child{background:radial-gradient(ellipse at 100% 0%,#2f6755,transparent 80%),#113f36;border-color:#17473e;color:#edf5f0}
+.stats article:first-child b{color:#ffe1ad}
+.stats svg{float:right;margin:1px 0 0 6px;opacity:.86}
+section{overflow:hidden}section nav,footer{padding:17px 20px;gap:8px}
+nav input{flex:1 1 160px}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;table-layout:fixed}
+th,td{padding:15px 12px;border-block:1px solid #e7ede8;overflow-wrap:anywhere;vertical-align:middle}
+th{font-weight:600;color:#526661;background:#f6f8f5;font-size:12px}
+th:first-child,td:first-child{padding-left:20px;width:16%;color:#4f6760}
+th:nth-child(2){width:21%}th:nth-child(3){width:17%}th:nth-child(4){width:19%}
+td:nth-child(3){font:12px/1.5 Consolas,monospace;color:var(--muted)}
+td:last-child,th:last-child{width:11%;padding-right:20px;text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+tbody tr:hover{background:#f9fbf8}
+td span,.unit .actions small,.bookrow span,.badge{display:inline-block;background:#e1f3e8;color:#166045;border-radius:14px;padding:4px 10px;font-size:12px;letter-spacing:0;text-transform:none;font-weight:600}
+.pending,.unit .actions small.pending,.bookrow span.pending{background:#fff1d7;color:#804811}
+footer,#note,#sales>p{color:var(--muted);font-size:13px}
+footer button{min-height:36px;padding:7px 12px}
+#note{margin:14px 0 0}
+#sales>p:last-child{margin-top:3px}
+.unit,#book{padding:clamp(17px,2vw,28px);margin:16px 0;overflow-wrap:anywhere}
+.unit p,.bookrow p{white-space:pre-line;overflow-wrap:anywhere}
+.unit label{margin:15px 0}.actions{margin:14px 0 0}
+.actions a,.bookrow a{color:#125746;padding:7px 6px}
+.actions strong{margin-right:auto;font-size:16px}
+.actions input{min-width:0}
+.unit summary{cursor:pointer;padding:8px 0;color:#1b614e}
+.unit .actions+.actions{border-top:1px solid var(--line);padding-top:12px}
+.fields,.editFields{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px auto}
+.wide,.editFields label:nth-child(n+3){grid-column:1/-1}
+.editFields label{margin:0}
+#book h1{font-size:30px}
+.bookrow{padding:22px;border-top:1px solid var(--line);overflow-wrap:anywhere}.bookrow button{margin:6px 6px 0 0}.bookrow h2{margin:12px 0}
+.bookTools{margin:0 0 16px}.bookTools input{flex:1 1 165px}
+.listing{display:flex;align-items:center;gap:14px;padding:15px 18px;margin:10px 0}
+.listing h2{font:600 16px/1.4 'Segoe UI',system-ui;letter-spacing:-.01em;flex:1}
+.listing .actions{margin:0;gap:18px}
+.listing .actions strong{min-width:56px;font-variant-numeric:tabular-nums}
+.listing small{min-width:58px;text-align:center}
+.spine{width:40px;height:54px;background:#133c39;box-shadow:inset 3px 0 #0002,0 3px 5px #1232;border-radius:2px 5px 5px 2px;display:grid;place-items:center;color:var(--gold);font:17px Georgia;flex:none}
+.listing:nth-child(3n+2) .spine{background:#394c63}.listing:nth-child(3n+3) .spine{background:#704c38}
+.inboxTools{align-items:end}.inboxTools label{flex:1}
+.mailGrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.mailGrid .unit{margin:0}.mailGrid .compose{grid-row:span 2}.compose textarea{min-height:215px}
+.mailGrid .actions strong{width:100%}.mailGrid .actions{gap:8px}
+.notice{color:#74471c;background:#fff5e1;padding:11px 15px;border-radius:9px}
+#login{width:min(860px,100%);display:grid;grid-template-columns:42% 58%;margin:clamp(35px,10vh,115px) auto 0;border-radius:22px;overflow:hidden;background:white;box-shadow:0 15px 55px #12382910;border:1px solid var(--line)}
+.loginPanel{background:radial-gradient(circle at 70% 90%,#275e50,transparent 65%),#0e372f;color:#fff;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:38px;isolation:isolate;overflow:hidden}
+.loginPanel:before,.loginPanel:after{content:'';position:absolute;z-index:-1;width:300px;height:300px;border:1px solid #e6c99350;right:-93px;bottom:-95px;border-radius:50%;box-shadow:0 0 0 30px #184439,0 0 0 31px #e6c99333,0 0 0 61px #184439,0 0 0 62px #e6c99322}
+.loginPanel:after{right:-180px;bottom:-115px;box-shadow:none}
+.loginPanel small{color:#e9cd99}.loginPanel div{font:40px/1.12 Georgia;letter-spacing:-1.5px;margin-top:100px}
+.loginFields{padding:clamp(25px,4vw,52px)}.loginFields h1{font-size:36px}.loginFields p{margin:14px 0 24px}.loginFields button{width:100%;margin-top:20px}
+@media(max-width:1160px){.mailGrid{display:block}.mailGrid .unit{margin:14px 0}#desk{grid-template-columns:185px minmax(0,1fr);gap:20px}.stats article{padding:16px}.stats svg{display:none}}
+@media(max-width:1080px){#desk{display:block}#switch{position:static;flex-direction:row;align-items:center;gap:4px;min-height:0;padding:7px;margin:0 0 22px;border-radius:14px}#switch:before,#switch>a{display:none}#switch button{flex:1 1 auto;justify-content:center;font-size:14px;padding:10px 8px;gap:7px}}
+@media(max-width:800px){.scroll{overflow:visible}table,tbody,tr,td{display:block;width:100%!important}thead{position:absolute;width:1px;overflow:hidden;clip-path:inset(50%)}tr{border-top:1px solid var(--line);padding:12px 18px}td,td:first-child,td:last-child{padding:5px 0;text-align:right;display:grid;grid-template-columns:98px 1fr;gap:12px;border:none;justify-items:end;font-size:14px}td:before{content:attr(data-label);font:600 12px 'Segoe UI',system-ui;color:var(--muted);justify-self:start}#switch svg{display:none}.listing{flex-wrap:wrap}.listing .actions{width:100%;gap:9px}.listing .actions strong{margin-right:auto}}
+@media(max-width:680px){header{padding:13px 4%;gap:14px}.brand{font-size:21px}#account{width:100%;gap:10px}#account label{font-size:13px!important}#account button{padding:7px 10px;min-height:36px}main{margin:17px auto 32px}#login{display:block;margin-top:18px}.loginPanel{padding:23px}.loginPanel div{font-size:30px;margin-top:14px}.loginFields{padding:24px}.loginFields h1{font-size:29px}#switch{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}#switch button{grid-column:span 2;padding:9px 2px;font-size:13px;min-height:37px}#switch button:nth-child(n+4){grid-column:span 3}.stats{grid-template-columns:1fr 1fr;gap:9px;margin-bottom:15px}.stats article:first-child{grid-column:1/-1}.stats b{font-size:29px;margin-top:6px}section nav,footer{padding:14px}nav input,nav select{flex:1 1 100%}#sales nav button{flex:1}.fields,.editFields{grid-template-columns:1fr}.bar h1{font-size:30px}.bar button{padding:8px 11px}.bookTools a{order:3}.bookTools input{order:4;flex-basis:100%}input,textarea,label input,select{font-size:16px}.actions{gap:8px}.inboxTools label{flex-basis:100%}.inboxTools select{width:100%}.unit{padding:16px}.listing{padding:13px 15px}#network{margin-left:auto}}
+@media(max-width:390px){#network{display:none}#account{justify-content:space-between}.listing .actions button{font-size:13px}.stats article{padding:13px}.stats article:first-child{grid-column:1/-1}}
+
+.mailGrid{grid-template-rows:auto 1fr}
+.mailGrid .compose{position:sticky;top:20px}
+@media(max-width:1160px){.mailGrid .compose{position:static}}
+td a{color:inherit;text-decoration:none}td a:hover{text-decoration:underline}
+#sales nav input{font-size:14px}
+#sales .scroll:has(tbody:empty):after{content:'No matching orders. Try a different search or date range.';display:block;padding:32px 20px;text-align:center;color:#556c67}
+@media(max-width:800px){td a{overflow-wrap:anywhere;min-width:0}}
 </style>
-<header><strong>Principia Press</strong><div class="bar" id="account" hidden><label style="display:flex;align-items:center;gap:6px;font-size:14px"><input type="checkbox" id="trust">Remember this device</label><button id="out" hidden>Sign out</button></div></header>
+<header><div class="brand"><div class="mark" aria-hidden="true">P</div>Principia Press</div><div class="bar" id="account" hidden><label style="display:flex;align-items:center;gap:6px;font-size:14px"><input type="checkbox" id="trust">Remember this device</label><small id="network"></small><button id="out" hidden>Sign out</button></div></header>
 <main>
-<form id="login"><small>Private workspace</small><h1>Admin sign in</h1><p>Sign in by email. On your own device, select “Remember this device” after signing in.</p>
+<form id="login"><div class="loginPanel"><small>Publisher workspace</small><div>Principia Press<br>Admin</div></div><div class="loginFields"><h1>Sign in</h1><p>Enter your admin email to get a secure sign-in link.</p>
 <label>Email address<input id="email" type="email" autocomplete="username" required></label>
-<button class="primary" id="submit">Email me a sign-in link &nbsp; →</button></form>
+<button class="primary" id="submit">Email me a sign-in link &nbsp; →</button></div></form>
 <p id="error" aria-live="polite" role="alert"></p>
-<button id="retry" hidden>Retry connection</button><div id="desk" hidden><small id="network"></small><nav id="switch"><button id="salesTab" aria-pressed="true">Sales</button><button id="booksTab" aria-pressed="false">Books</button></nav><div id="sales"><div class="bar"><div><small>Sales overview</small><h1>Book sales</h1></div><button id="refresh">↻ &nbsp; Refresh</button></div>
-<div class="stats"><article>Recorded payments<b id="gross"></b></article><article>Orders<b id="count"></b></article><article>Transactions<b id="payments"></b></article></div>
-<section><nav><button id="orders">Orders</button><button id="tx">Transactions</button><input id="query" type="search" placeholder="Search email, book or ID" aria-label="Search records"><select id="period" aria-label="Period"><option value="0">All dates</option><option value="1">Today</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></nav>
+<button id="retry" hidden>Retry connection</button><div id="desk" hidden><nav id="switch" aria-label="Admin sections"><button id="salesTab" aria-pressed="true">Sales</button><button id="booksTab" aria-pressed="false">Books</button></nav><div id="sales"><div class="bar"><div><small>Store overview</small><h1>Book sales</h1></div><button id="refresh">Refresh</button></div>
+<div class="stats"><article>Revenue<b id="gross"></b></article><article>Orders<b id="count"></b></article><article>Transactions<b id="payments"></b></article></div>
+<section><nav><button id="orders">Orders</button><button id="tx">Transactions</button><input aria-label="Search orders" id="query" type="search" placeholder="Search email, book or ID" aria-label="Search records"><select aria-label="Order date range" id="period" aria-label="Period"><option value="0">All dates</option><option value="1">Today</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></nav>
 <div class="scroll"><table><thead id="head"></thead><tbody id="body"></tbody></table></div><footer><div id="range"></div><div><button id="prev">Previous</button> <button id="next">Next</button></div></footer></section>
 <p id="note"></p><p>Times in IST · Cart and payment form orders. Unconfirmed carts are excluded from revenue. Email acceptance does not confirm inbox delivery.</p></div><div id="catalog" hidden>
 <div class="bar"><div><small>Legacy delivery</small><h1>Payment forms</h1></div><button class="primary" id="add">＋ Add book</button></div>
@@ -93,7 +184,7 @@ const $=id=>document.getElementById(id), url='https://vrbprgiabkrmiknzyjyt.supab
 let cartRows=[],data=[],token='',tx=false,page=0,version=0;
 const money=n=>n.toLocaleString('en-IN',{style:'currency',currency:'INR',minimumFractionDigits:0}),date=n=>new Date(+n).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
 function reset(message=''){clearExtra();cartRows=[];clearBooks();$('account').hidden=$('retry').hidden=true;
- $('login').querySelector('h1').textContent='Admin sign in';$('login').querySelector('p').textContent='Sign in by email. On your own device, select “Remember this device” after signing in.';$('submit').textContent='Email me a sign-in link →';
+ $('login').querySelector('h1').textContent='Sign in';$('login').querySelector('p').textContent='Enter your admin email to get a secure sign-in link.';$('submit').textContent='Email me a sign-in link →';
  version++;token='';data=[];$('login').hidden=false;$('desk').hidden=$('out').hidden=true;
  for(const id of ['gross','count','payments','body','head','note','range'])$(id).replaceChildren();
  $('login').reset();$('query').value='';$('period').value='0';$('error').textContent=message;tx=false;page=0;
@@ -103,7 +194,7 @@ function draw(){
  const items=data.filter(r=>(!days||r.created>=start)&&[r.book,r.customer_email,r.order_id,r.payment_id,r.book.replaceAll('_',' ')].join(' ').toLowerCase().includes(q));
  const payments=[...new Map(items.filter(r=>r.payment_id).map(r=>[r.payment_id,r])).values()];
  $('gross').textContent=money(payments.reduce((a,r)=>a+Number(r.amount_inr),0));$('payments').textContent=payments.length;$('count').textContent=new Set(items.map(r=>r.order_id)).size;
- const list=tx?payments:items;
+ const list=tx?payments:items;page=Math.min(page,Math.max(0,Math.ceil(list.length/15)-1));
  $('orders').setAttribute('aria-pressed',!tx);$('tx').setAttribute('aria-pressed',tx);
  $('head').replaceChildren();$('body').replaceChildren();
  const tr=$('head').insertRow();
@@ -111,7 +202,7 @@ function draw(){
  const i=page*15;
  for(const r of list.slice(i,i+15)){
  const row=$('body').insertRow(),book=r.book.replaceAll('_',' '),status=document.createElement('span');status.textContent=r.accepted?'Accepted':r.cart?(r.payment_id?'Email pending':'Payment unconfirmed'):'Unconfirmed';if(!r.accepted)status.className='pending';
- for(const v of [date(r.created),tx?r.payment_id:book,r.order_id,tx?book:r.customer_email,tx?r.customer_email:status,money(+r.amount_inr)])row.insertCell().append(v??'—');
+ for(const v of [date(r.created),tx?r.payment_id:book,r.order_id,tx?book:r.customer_email,tx?r.customer_email:status,money(+r.amount_inr)]){const cell=row.insertCell();cell.dataset.label=tr.cells[cell.cellIndex].textContent;cell.append(v??'—')}
  }
  $('range').textContent=list.length?(i+1)+'–'+Math.min(i+15,list.length)+' of '+list.length:'No matching records';
  $('prev').disabled=!page;$('next').disabled=i+15>=list.length;
@@ -150,7 +241,7 @@ $('login').onsubmit=async e=>{
  if(res.status===429){reset('Email limit reached. Please try again later.');return}
  if(!res.ok)throw Error();
  $('login').querySelector('h1').textContent='Check your inbox';
- $('login').querySelector('p').textContent='Open the Supabase link in your email to view book sales. You can close this tab.';
+ $('login').querySelector('p').textContent='Open the link in your email to access your dashboard.';
  $('submit').textContent='Send another link';
  }catch{reset('Unable to send a link. Check your connection and try again.')}
  finally{$('submit').disabled=false}
@@ -243,7 +334,7 @@ async function bookAPI(row,values){
  const rows=await res.json();if(values&&!rows.length)throw Error('This book changed elsewhere. Reopen Books to reload.');
  return rows;
 }
-function closeForm(){$('book').reset();editing=null;$('book').hidden=true;$('shelf').hidden=false}
+function closeForm(){dirty=false;$('book').reset();editing=null;$('book').hidden=true;$('shelf').hidden=false}
 function edit(r){
  if(busy)return;
  closeForm();report('');editing=r;$('shelf').hidden=true;$('book').hidden=false;
@@ -296,7 +387,7 @@ $('book').onsubmit=e=>{
  if(editing?.active&&!confirm('Saving edits will pause delivery. Continue?'))return;
  saveBook(editing,{...b,price:Number(b.price),active:false},'Draft saved. Activate delivery when the payment form and Drive link are ready.');
 };
-$('add').onclick=()=>edit(null);$('cancel').onclick=()=>{if(!busy){closeForm();report('')}};
+$('add').onclick=()=>edit(null);$('cancel').onclick=()=>{if(!busy&&(!dirty||confirm('Discard unsaved changes?'))){closeForm();report('')}};
 $('findBook').oninput=$('scope').onchange=renderBooks;
 $('salesTab').onclick=()=>{if(!busy){$('catalog').hidden=true;$('sales').hidden=false;$('salesTab').setAttribute('aria-pressed',true);$('booksTab').setAttribute('aria-pressed',false)}};
 $('booksTab').onclick=async()=>{
@@ -306,8 +397,27 @@ $('booksTab').onclick=async()=>{
  const v=version;busy=true;report('Loading books…');
  try{const rows=await bookAPI();if(v===version){books=rows;renderBooks();report('')}}catch(e){if(v===version)report(e.message)}finally{busy=false}
 };
+const icons={
+ sales:'M3 21h18M5 17v-5h3v5zM11 17V7h3v10zM17 17V3h3v14z',
+ live:'M3 4h5v16H3zM8 4h5v16H8zM14 5l4-1 4 15-4 1zM4 8h3M9 16h3',
+ mail:'M3 5h18v14H3zM3 6l9 7 9-7',
+ requests:'M3 4h18v13H9l-6 4zM7 9h10M7 13h6',
+ legacy:'M3 5h18v14H3zM3 10h18M7 15h4',
+ refresh:'M20 5v6h-6M4 19v-6h6M20 11a8 8 0 0 0-14-5M4 13a8 8 0 0 0 14 5',
+ external:'M14 4h6v6M20 4 10 14M10 5H4v15h15v-6',
+ income:'M6 5h12M6 9h12M8 5c9 0 9 9 0 9l8 6',
+ order:'M5 3h14v18l-4-2-3 2-3-2-4 2zM8 8h8M8 12h6'
+}
+function icon(el,key){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+ for(const [k,v] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.7','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'}))svg.setAttribute(k,v)
+ const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',icons[key]);svg.append(path);el.prepend(svg)
+}
+icon($('refresh'),'refresh')
+document.querySelectorAll('.stats article').forEach((el,i)=>icon(el,['income','order','legacy'][i]))
 const mainTabs=$('switch'), extra=document.createElement('div')
-$('desk').append(extra)
+extra.id='panels';$('desk').append(extra)
+$('book').addEventListener('input',()=>dirty=true);
 const previous=$('booksTab').onclick
 const labels={sales:'Sales',live:'Books',mail:'Newsletters',requests:'Requests',legacy:'Payment forms'}
 const original={"5-dya-de-theory":"Digital Electronics in 5 Days","7-days-of-pd":"Physical Design in 7 Days","200-de-qnsss":"200+ DE FAQs for Interview Prep","dv-100-qns":"Design & Verification Interview Questions","rtl-100-qns":"RTL Design 100 FAQs for Interview Prep"}
@@ -329,30 +439,31 @@ async function desk(action,body={}){
  return a
 }
 function clearExtra(){ticket++;active='sales';dirty=false;extra.replaceChildren();extra.hidden=true;mark()}
-function mark(){for(const b of mainTabs.children)b.setAttribute('aria-pressed',String(b.dataset.view===active))}
+function mark(){for(const b of mainTabs.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.view===active))}
 function card(p,title){const c=node(p,'article','','unit');if(title)node(c,'h2',title);return c}
 function group(p){return node(p,'div','','actions')}
-function online(){ $('network').textContent=navigator.onLine?'Online':'Offline · reconnect to sync'}
+function online(){ $('network').classList.toggle('off',!navigator.onLine); $('network').textContent=navigator.onLine?'Online':'Offline · reconnect to sync'}
 window.addEventListener('online',()=>{online();if(token&&!dirty&&!busy)show(active)})
 window.addEventListener('offline',online)
 online()
 async function show(view,force=false){
  if(busy||(!force&&dirty&&!confirm('Discard unsaved changes?')))return
- dirty=false;active=view;const n=++ticket;mark()
+ if(active==='legacy'&&!$('book').hidden)closeForm();dirty=false;active=view;const n=++ticket;mark()
  $('error').textContent='';$('sales').hidden=view!=='sales';$('catalog').hidden=view!=='legacy'
  extra.replaceChildren();extra.hidden=['sales','legacy'].includes(view)
  if(view==='sales')return load()
  if(view==='legacy'){await previous();mark();return}
- const bar=node(extra,'div','','bar');node(bar,'h1',labels[view]);btn(bar,'Refresh',()=>show(view))
- const area=node(extra,'div','Connecting…')
+ const bar=node(extra,'div','','bar');const heading=node(bar,'div');node(heading,'small',({live:'Store catalogue',mail:'Reader updates',requests:'Customer inbox'})[view]);node(heading,'h1',labels[view]);icon(btn(bar,'Refresh',()=>show(view)),'refresh')
+ const area=node(extra,'div','Loading '+labels[view].toLowerCase()+'…');area.setAttribute('aria-busy','true')
  try{
- if(view==='mail'){
+ area.setAttribute('aria-busy','false');if(view==='mail'){
+  area.className='mailGrid'
   area.replaceChildren()
-  const editor=card(area,'New newsletter')
+  const editor=card(area,'Write a newsletter');editor.classList.add('compose')
   node(editor,'p','Only opted-in readers. Drafts stay unsent until you confirm.')
   const subject=field(editor,'Subject'),body=field(editor,'Message','','area',9000);body.rows=6
   const actions=group(editor)
-  btn(actions,'Save to Resend',async()=>{if(!subject.value.trim()||!body.value.trim())throw Error('Enter a subject and message.');const a=await desk('draft',{subject:subject.value,body:body.value});dirty=false;link(editor,'Review saved draft in Resend','https://resend.com/broadcasts/'+a.id);subject.value=body.value='';await campaigns()},'primary')
+  btn(actions,'Save draft',async()=>{if(!subject.value.trim()||!body.value.trim())throw Error('Enter a subject and message.');const a=await desk('draft',{subject:subject.value,body:body.value});dirty=false;link(editor,'Review saved draft in Resend','https://resend.com/broadcasts/'+a.id);subject.value=body.value='';await campaigns()},'primary')
   link(actions,'Open Resend','https://resend.com/broadcasts')
   const campaignsPanel=card(area,'Campaigns'),sub=card(area,'Newsletter subscribers')
   async function campaigns(){
@@ -368,20 +479,24 @@ async function show(view,force=false){
     })
    }
   }
-  await campaigns()
+  async function readers(){
   const subscribers=await desk('subscribers');if(n!==ticket)return
   node(sub,'p',subscribers.filter(r=>!r.unsubscribed).length+' active · '+subscribers.filter(r=>r.unsubscribed).length+' unsubscribed')
   const details=node(sub,'details');node(details,'summary','View addresses')
   for(const r of subscribers)node(details,'p',r.email+(r.unsubscribed?' · Unsubscribed':' · Active'))
   const pending=cartRows.filter(r=>r.sent_at&&r.newsletter_opt_in_at&&!r.newsletter_synced_at)
   if(pending.length)node(sub,'p',pending.length+' paid opt-ins without a sync record. Check unsubscribe status in Resend before following up.')
+  }
+  const issues=(panel,kind)=>{node(panel,'p','Could not load '+kind+'. Check Resend access or refresh this page.','notice');link(panel,'Open Resend','https://resend.com/'+(kind==='campaigns'?'broadcasts':'contacts'))}
+  await campaigns().catch(()=>issues(campaignsPanel,'campaigns'))
+  if(n===ticket)await readers().catch(()=>issues(sub,'subscribers'))
   return
  }
  const rows=await desk(view==='requests'?'requests':'books');if(n!==ticket)return
  area.replaceChildren()
  if(view==='requests'){
   const filters=group(area),lookup=field(filters,'Search requests','','search'),scope=node(filters,'select')
-  scope.setAttribute('aria-label','Filter by status')
+  filters.classList.add('inboxTools');scope.setAttribute('aria-label','Filter by status')
   const states=['New','In progress','Resolved','Spam']
   for(const x of ['All',...states])node(scope,'option',x)
   const list=node(area,'div')
@@ -399,12 +514,15 @@ async function show(view,force=false){
   }
   lookup.oninput=scope.onchange=drawInbox;drawInbox();return
  }
- const tools=group(area),list=node(area,'div')
+ const tools=group(area),list=node(area,'div');tools.classList.add('bookTools')
+ const search=node(tools,'input');search.type='search';search.placeholder='Find a book';search.setAttribute('aria-label','Find a book')
+ const filter=node(tools,'select');filter.setAttribute('aria-label','Availability')
+ for(const x of ['All books','Live','Offline'])node(filter,'option',x)
  btn(tools,'+ Add book',()=>editLive({}),'primary');link(tools,'View store','https://principiapress.in/ebooks.html')
  function editLive(r){
   if(dirty&&!confirm('Discard unsaved changes?'))return
-  dirty=false;list.replaceChildren();const c=card(list,r.title||'New e-book')
-  const title=field(c,'Title',r.title),price=field(c,'Price in INR · minimum 21',r.price,'number'),category=field(c,'Category',r.category,'text',80),description=field(c,'Description',r.description,'area',2000),cover=field(c,'Cover URL',r.cover,'text',1500),drive=field(c,'Private Drive link',r.drive_url,'url',1800)
+  dirty=false;tools.hidden=true;list.replaceChildren();const c=card(list,r.title||'New e-book');const fields=node(c,'div','','editFields')
+  const title=field(fields,'Title',r.title),price=field(fields,'Price in INR · minimum 21',r.price,'number'),category=field(fields,'Category',r.category,'text',80),description=field(fields,'Description',r.description,'area',2000),cover=field(fields,'Cover URL',r.cover,'text',1500),drive=field(fields,'Private Drive link',r.drive_url,'url',1800)
   if(original[r.id])node(c,'p','Leave Drive blank to use the original file. Category and description override the collection listing. The book detail article stays separate.')
   node(c,'p','Publishing changes the live catalogue and checkout. Pausing stops new purchases. Existing orders keep their original price and file.')
   const bar=group(c)
@@ -413,13 +531,26 @@ async function show(view,force=false){
    await desk('publish',{id:r.id,revision:r.revision,title:title.value,price:Number(price.value),category:category.value,description:description.value,cover:cover.value,drive_url:drive.value,available})
    if(ticket===n)await show('live',true)
   },available?'primary':'')
-  btn(bar,'Cancel',()=>show('live'))
+  btn(bar,'Cancel',()=>show('live'));title.focus()
  }
- for(const r of rows){const c=card(list,r.title);const bar=group(c);node(bar,'strong',money(r.price));node(bar,'small',r.available?'Live':'Offline');btn(bar,'Edit listing',()=>editLive(r))}
+ function drawBooks(){
+   list.replaceChildren()
+   for(const r of rows){
+    const status=r.available?'Live':'Offline'
+    if(filter.selectedIndex>0&&filter.value!==status||!(r.title+' '+r.category).toLowerCase().includes(search.value.trim().toLowerCase()))continue
+    const c=card(list,r.title);c.classList.add('listing')
+    const spine=node(c,'div',r.title.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase(),'spine')
+    spine.setAttribute('aria-hidden','true');c.prepend(spine)
+    const bar=group(c);node(bar,'strong',money(r.price));node(bar,'small',status,r.available?'':'pending');btn(bar,'Edit listing',()=>editLive(r)).setAttribute('aria-label','Edit '+r.title)
+   }
+   if(!list.childElementCount)node(list,'p','No books match these filters.')
+ }
+ search.oninput=filter.onchange=drawBooks;drawBooks()
  }catch(e){if(ticket===n){if(!area.children.length)area.replaceChildren();node(area,'p',e.message+' · Retry with Refresh. For campaigns, check the Resend dashboard.')}}
 }
 mainTabs.replaceChildren()
-for(const [id,label] of Object.entries(labels)){const b=btn(mainTabs,label,()=>show(id));b.dataset.view=id}
+for(const [id,label] of Object.entries(labels)){const b=btn(mainTabs,label,()=>show(id));b.dataset.view=id;icon(b,id)}
+icon(link(mainTabs,'Open store','https://principiapress.in/'),'external')
 mark()
 
 
